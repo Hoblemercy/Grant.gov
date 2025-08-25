@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Package Tracker</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@200,300,400,500,700,800,900,1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    body {
+  background-color: #F8FEFF;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  color: #1E1097;
+  padding-left:20px;
+padding-right: 20px;
+}
+    .tracker {
+      max-width: 500px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+      header{
+    background-color:#F8FEFF;
+    padding-top: 120px;
+  }
+  P{
+    padding-left:20px;
+  }
+    .close-btn {
+      font-size: 30px;
+      position: absolute;
+      top: 5px;
+      right: 10px;
+      background: #D3FBFD;
+      color: #1E1097;
+      border: none;
+      padding: 3px 8px;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+       .question {
+      padding-left: 20px;
+      background: #F8FEFF;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .answer {
+      padding-left: 20px;
+      padding-top: 40px;
+      display: none; /* hidden by default */
+      background: #F8FEFF;
+      padding-left: 20px;
+      position: relative;
+      z-index: 999;
+    }
+     .hero-section{
+      position:relative;
+    }
+    .hero-container{
+      top:130px;
+      position: absolute;
+      background-color: white;
+      padding: 30px;
+      border:1px solid #071EB9;
+      width: 290px;
+      margin-left: 23px;
+      border-radius: 12px;
+      box-shadow: 2px 2px 10px;
+    }
+    .hero-container input{
+      font-size: 18px;
+      padding:7px;
+      width:auto;
+      border-radius:10px;
+      margin-left: 10px;
+      margin-top: 20px;
+    }
+    .bank{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bank i{
+      padding-right:15px;
+      color: #1E1097;
+    }
+    span{
+      font-weight: 900;
+      
+    }
+    input, button {
+      font-size: 18px;
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid blueviolet;
+      border-radius: 5px;
+    }
+       #map { margin: 20px auto; width: 90%; height: 20px; background: #ddd; border-radius: 10px; position: relative; }
+    #package { width: 30px; height: 30px; background: url('https://cdn-icons-png.flaticon.com/512/1048/1048943.png') no-repeat center/contain;
+      position: absolute; top: -5px; left: 0; transition: left 1s ease; }
+    #info { margin-top: 20px; font-size: 18px; font-weight: bold; }
+    #map {
+      height: 400px;
+      width: 100%;
+      margin-top: 20px;
+      display: none;
+      border-radius: 10px;
+    }
+    #status {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    /* Dashed line animation */
+    .leaflet-interactive {
+      stroke-dasharray: 10 10;
+      animation: dash 60s linear infinite;
+    }
+
+    @keyframes dash {
+      to {
+        stroke-dashoffset: -20;
+      }
+    }
+  </style>
+</head>
+<body>
+
+    <header>
+      <p>🇺🇸An official website of an United State Government</p>
+      <div class="faq">
+        <div class="question">Here's how you know <i class="fa-regular fa-square-caret-down"></i> </div>
+        <div class="answer">
+          <button class="close-btn">X</button>
+          <div class="bank">
+            <i class="fa-solid fa-building-columns"></i>
+            <div class="gov">
+              <h3>Official websites use .gov</h3>
+              <p>A <span>.gov </span>website belongs to an official government organization in the United States.</p>
+            </div>
+          </div>
+          <div class="bank">
+            <i class="fa-solid fa-lock"></i>
+            <div class="gov">
+              <h3>Secure .gov websites use HTTPS</h3>
+              <p>A <span>lock ( <i class="fa-solid fa-lock"></i>) or https:// </span>means you've safely connected to the .gov website. Share sensitive information only on official, secure websites.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+     <div class="hero-section">
+   <img src="/palmpay/IMG_9860.jpeg" alt="Girl in a jacket" width="409" height="500">
+   
+   <div class="hero-container" id="search">
+     <h1>Track Your Grant</h1>
+     <p>Track your federal grant opportunities with our enhanced,user-friendly tracker,make sure you have your token ready.</p>
+     
+   </div>
+ </div>
+<div class="tracker">
+  <h2>Track Your Package</h2>
+  <input type="text" id="trackingNumber" placeholder="Enter Tracking Number">
+  <input type="text" id="tokenNumber" placeholder="Enter Token Number">
+  <button onclick="trackPackage()">Track</button>
+<div id="map"><div id="package"></div></div>
+  <div id="info"></div>
+
+  <div id="status"></div>
+  <div id="map"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+const VALID_TOKEN = "24QS-N1–WP2"; // valid token
+const SPECIAL_TOKEN = "TNk2-NT–2BBK"; // documentation issue
+let map, marker, polyline, intervalId;
+
+// 📦 Package icon
+const packageIcon = L.icon({
+  iconUrl: "https://cdn-icons-png.flaticon.com/512/679/679922.png",
+  iconSize: [40, 40],
+  iconAnchor: [20, 40],
+  popupAnchor: [0, -30]
+});
+
+function trackPackage() {
+  const trackingInput = document.getElementById("trackingNumber").value.trim();
+  const tokenInput = document.getElementById("tokenNumber").value.trim();
+  const statusBox = document.getElementById("status");
+  const infoBox = document.getElementById("info");
+  const mapDiv = document.getElementById("map");
+
+  if (map) { map.remove(); map = null; } // Reset old map
+  if (intervalId) clearInterval(intervalId); // Clear old timer
+
+  if (trackingInput !== "SQ-225-7736") {
+    statusBox.innerHTML = "❌ Invalid Tracking Number.";
+    mapDiv.style.display = "none";
+    return;
+  }
+
+  // Show map
+  mapDiv.style.display = "block";
+  map = L.map("map").setView([33.7490, -84.3880], 6); // Atlanta
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  // 🚨 Special token check
+  if (tokenInput === SPECIAL_TOKEN) {
+    L.marker([33.7490, -84.3880], { icon: packageIcon })
+      .addTo(map)
+      .bindPopup("📦 Package at Atlanta")
+      .openPopup();
+    statusBox.innerHTML = "⚠️ You haven’t completed your documentation, kindly pay your fee to process your delivery.";
+    infoBox.innerText = "";
+    return;
+  }
+
+  // 🚨 Invalid token
+  if (tokenInput !== VALID_TOKEN) {
+    L.marker([33.7490, -84.3880], { icon: packageIcon })
+      .addTo(map)
+      .bindPopup("📦 Package at Atlanta")
+      .openPopup();
+    statusBox.innerHTML = "⚠️ Your package needs a verified token before preparing delivery.";
+    infoBox.innerText = "";
+    return;
+  }
+
+  // ✅ Valid token
+  statusBox.innerHTML = "🚚 Your package is on the way...";
+
+  // 🔹 Save / retrieve start time
+  let startTime = localStorage.getItem("startTime_" + tokenInput);
+  if (!startTime) {
+    startTime = Date.now();
+    localStorage.setItem("startTime_" + tokenInput, startTime);
+  } else {
+    startTime = parseInt(startTime);
+  }
+
+  // 🔹 Update hours passed
+  function updateTime() {
+    const now = Date.now();
+    const hoursPassed = Math.floor((now - startTime) / (1000 * 60 * 60));
+    infoBox.innerText = `⏱ Package has been moving for ${hoursPassed} hrs`;
+  }
+  updateTime(); // run once immediately
+  intervalId = setInterval(updateTime, 60 * 1000); // update every 1 min
+
+  // 🔹 Simulate movement
+  polyline = L.polyline([[33.7490, -84.3880], [34.5, -83]], {
+    color: "blue",
+    weight: 4
+  }).addTo(map);
+
+  marker = L.marker([33.7490, -84.3880], { icon: packageIcon }).addTo(map);
+
+  let lat = 33.7490;
+  let lng = -84.3880;
+
+  function animate() {
+    lat += 0.01;
+    lng += 0.01;
+    marker.setLatLng([lat, lng]);
+    setTimeout(animate, 1000); // move every second
+  }
+  animate();
+}
+
+
+  const toggleBtn = document.getElementById('toggleBtn');
+const sideNav = document.getElementById('sideNav');
+const closeBtn = document.getElementById('closeBtn');
+
+toggleBtn.addEventListener('click', () => {
+  sideNav.classList.add('open');
+});
+
+closeBtn.addEventListener('click', () => {
+  sideNav.classList.remove('open');
+});
+
+// Get all question divs
+const questions = document.querySelectorAll(".question");
+
+questions.forEach(q => {
+  q.addEventListener("click", () => {
+    const answer = q.nextElementSibling;
+    
+    // Show the answer & hide the question background (merge look)
+    answer.style.display = "block";
+    q.style.display = "none";
+  });
+});
+
+// Handle close buttons
+const closeButtons = document.querySelectorAll(".close-btn");
+
+closeButtons.forEach(btn => {
+  btn.addEventListener("click", (e) => {
+    const answer = e.target.parentElement;
+    const question = answer.previousElementSibling;
+    
+    // Hide answer & show question back
+    answer.style.display = "none";
+    question.style.display = "block";
+  });
+});
+  
+</script>
+
+</body>
+</html>

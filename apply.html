@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply for Grant</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@200,300,400,500,700,800,900,1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+
+      background-color: #F8FEFF;
+      font-family: 'Cabinet Grotesk', sans-serif;
+      color: #1E1097;
+    }
+header{
+    background-color:#F8FEFF;
+    padding-top: 120px;
+  }
+  P{
+    padding-left:20px;
+  }
+    .close-btn {
+      font-size: 30px;
+      position: absolute;
+      top: 5px;
+      right: 10px;
+      background: #D3FBFD;
+      color: #1E1097;
+      border: none;
+      padding: 3px 8px;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+       .question {
+      padding-left: 20px;
+      background: #F8FEFF;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .answer {
+      padding-left: 20px;
+      padding-top: 40px;
+      display: none; /* hidden by default */
+      background: #F8FEFF;
+      padding-left: 20px;
+      position: relative;
+      z-index: 999;
+    }
+    .bank{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bank i{
+      padding-right:15px;
+      color: #1E1097;
+    }
+    span{
+      font-weight: 900;
+      
+    }
+    nav {
+      margin-left: 15px;
+      top:0;
+      z-index: 999;
+      position: fixed;
+      background-color: #112A66;
+      display:flex;
+      justify-content: space-between;
+    }
+    nav i{
+      color: white;
+      padding-left: 40px;
+      padding-top: 20px;
+      font-size: 40px;
+    }
+    nav h1{
+      color: white;
+      padding-top: 20px;
+      padding-left:10px;
+      padding-right: 120px;
+      letter-spacing: 3px;
+    }
+    .open-btn{
+      color: white;
+      text-align: center;
+      padding: 15px;
+      background-color: #1E1097;
+    }
+    .hero-section{
+      position:relative;
+    }
+    .hero-container{
+      top:130px;
+      position: absolute;
+      background-color: white;
+      padding: 30px;
+      border:1px solid #071EB9;
+      width: 290px;
+      margin-left: 58px;
+      border-radius: 12px;
+      box-shadow: 2px 2px 10px;
+    }
+    button{
+      font-size: 19px;
+      border-radius: 12px;
+      background-color: #050E6F;
+      padding:10px 80px 10px 80px;
+      margin: 20px 30px 0px 10px;
+    }
+    .hero-container a{
+      color: white;
+      text-decoration: none;
+    }
+    
+        .nav-links {
+          display: flex;
+          flex-direction: column;
+          padding-bottom: 30px;
+          align-items: center;
+          text-decoration: none;
+          list-style:none;
+      width: 280px;
+      height: 100vh;
+      background: white;
+      color: #0B0DB9;
+      padding-top: 90px;
+      position:absolute;
+      margin-left: 180px;
+      top: 30;
+      right: -310px; /* Hidden by default */
+      transition: right 0.3s ease;
+      z-index: 1000;
+    }
+      .nav-links.open {
+      right: 0; /* Slide in */
+      }
+
+.nav-links a{
+  display: block;
+  padding-right: 20px; /* ✅ keep it small so text is visible */
+  list-style: none;
+  text-decoration: none;
+  color: #0C1AAE;
+  cursor: pointer;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  outline: none;
+  font-size: 16px;
+  padding-bottom: 40px;
+  padding-right: 120px;
+  font-weight:900;
+}
+
+
+    .nav-links a:hover{
+  color: black;
+  font-size: 22px;
+    }
+        /* Toggle button */
+    .open-btn {
+      background: #007;
+      color: white;
+      position: absolute;
+      right:3px;
+      font-weight:bold;
+      padding-top: 10px;
+      font-size: 22px;
+      top:55px;
+    }
+    
+    /* Close button inside sidebar */
+    .close-btn {
+      background: #230D82;
+      color: white;
+      border: none;
+      font-size: 22px;
+      padding: 5px
+      border-radius: 3px;
+      z-index:999;
+    }
+    .sidebar-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background:#240A7E;
+  color: white;
+  border: none;
+  font-size: 20px;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+    
+    .container {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 30px;
+      background-color: white;
+      border: 1px solid #071EB9;
+      border-radius: 12px;
+      box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+    .container h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+    .container label {
+      font-size: 18px;
+      font-weight: 500;
+      display: block;
+      text-align: left;
+      margin-bottom: 5px;
+      margin-left: 10px;
+    }
+    .container input[type="text"],
+    .container input[type="email"],
+    .container input[type="tel"],
+    .container input[type="file"],
+    .container select {
+      font-size: 18px;
+      padding: 10px;
+      width: 100%;
+      max-width: 300px;
+      border: 1px solid #071EB9;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      font-family: 'Cabinet Grotesk', sans-serif;
+    }
+    .container select {
+      height: 50px;
+      resize: vertical;
+    }
+    .container input[type="file"] {
+      padding: 5px;
+    }
+    .container button {
+      font-size: 18px;
+      padding: 10px 30px;
+      background-color: #1E1097;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: 'Cabinet Grotesk', sans-serif;
+    }
+    .container button:hover {
+      background-color: #0C1AAE;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      display: none;
+      border-radius: 8px;
+      background: #071EB9;
+      color: white;
+      border: 2px solid #c3e6cb;
+    }
+    .error {
+      background: #ff4d4d;
+      border: 2px solid #ff9999;
+    }
+    @media (max-width: 600px) {
+      .container {
+        margin: 20px;
+        padding: 20px;
+      }
+      .container input,
+      .container select{
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+    <header>
+      <p>🇺🇸An official website of an United State Government</p>
+      <div class="faq">
+        <div class="question">Here's how you know <i class="fa-regular fa-square-caret-down"></i> </div>
+        <div class="answer">
+          <button class="close-btn">X</button>
+          <div class="bank">
+            <i class="fa-solid fa-building-columns"></i>
+            <div class="gov">
+              <h3>Official websites use .gov</h3>
+              <p>A <span>.gov </span>website belongs to an official government organization in the United States.</p>
+            </div>
+          </div>
+          <div class="bank">
+            <i class="fa-solid fa-lock"></i>
+            <div class="gov">
+              <h3>Secure .gov websites use HTTPS</h3>
+              <p>A <span>lock ( <i class="fa-solid fa-lock"></i>) or https:// </span>means you've safely connected to the .gov website. Share sensitive information only on official, secure websites.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+        <nav>
+      <i class="fa-solid fa-money-check-dollar"></i><h1>GRANTS.GOV</h1>
+<ul class="nav-links" id="sideNav">
+  <button class="sidebar-close-btn" id="closeBtn">X</button>
+  <li><a href="index.html">Home</a></li>
+  <li><a href="index.html">Search Grant</a></li>
+  <li><a href="index.html">How to Apply</a></li>
+  <li><a href="index.html">About</a></li>
+  <li><a href="index.html">Our mission</a></li>
+  <li><a href="claim.html">Claim Grant</a></li>
+  <li><a href="track.html">Track Grant</a></li>
+  
+</ul>
+
+      <div class="open-btn" id="toggleBtn">MENU</div>
+    </nav>
+    <div class="hero-section">
+      <img src="/palmpay/IMG_9860.jpeg" alt="Girl in a jacket" width="409" height="500">
+      
+      <div class="hero-container" id="search" >
+        <h1>Apply for Your Grant</h1>
+        <p>Explore federal grant opportunities with our enhanced user-friendly search copy your claim & Batch Number below to apply to claim for your grant.</p>
+        
+        <button type="submit" id="checkBtn"><a href="claim.html">claim</a></button>
+      </div>
+    </div>
+  <div class="container">
+    <h1>Apply for Grant</h1>
+    <form id="applyForm">
+    <label for="nameInput">Full Name</label>
+    <input type="text" id="nameInput" placeholder="Enter your full name" required>
+    <label for="emailInput">Email Address</label>
+    <input type="email" id="emailInput" placeholder="Enter your email address" required>
+    <label for="phoneInput">Phone Number</label>
+    <input type="tel" id="phoneInput" placeholder="Enter your phone number" required>
+    <label for="addressInput">Home Address</label>
+    <input type="text" id="addressInput" placeholder="Enter your home address" required>
+    <label for="options">Select max 3 categories you really need this grant for:</label>
+  <select id="options" name="options" multiple required>
+    <option value="Debt Relief">Debt Relief</option>
+    <option value="Bills">Bills</option>
+    <option value="Medical">Medical</option>
+    <option value="Rent">Rent</option>
+    <option value="Investments">Investments</option>
+    <option value="Support">Support</option>
+    <option value="Business">Business</option>
+  </select>
+    <label for="selfieInput">Upload Selfie</label>
+    <input type="file" id="selfieInput" accept="image/*" required>
+    <button type="submit" id="applyBtn">Apply Grant</button>
+    </form>
+    <div id="result" class="result"></div>
+  </div>
+  <script>
+  
+// ===== SIDE NAV =====
+const toggleBtn = document.getElementById('toggleBtn');
+const sideNav = document.getElementById('sideNav');
+const closeBtn = document.getElementById('closeBtn');
+
+if (toggleBtn && sideNav) {
+  toggleBtn.addEventListener('click', () => {
+    sideNav.classList.add('open');
+  });
+}
+
+if (closeBtn && sideNav) {
+  closeBtn.addEventListener('click', () => {
+    sideNav.classList.remove('open');
+  });
+}
+
+// ===== FAQ QUESTIONS =====
+const questions = document.querySelectorAll(".question");
+
+questions.forEach(q => {
+  q.addEventListener("click", () => {
+    const answer = q.nextElementSibling;
+    if (answer) {
+      answer.style.display = "block";
+      q.style.display = "none";
+    }
+  });
+});
+
+// Handle close buttons in answers
+const closeButtons = document.querySelectorAll(".close-btn");
+
+closeButtons.forEach(btn => {
+  btn.addEventListener("click", (e) => {
+    const answer = e.target.closest(".answer");
+    if (answer) {
+      const question = answer.previousElementSibling;
+      answer.style.display = "none";
+      if (question) question.style.display = "block";
+    }
+  });
+});
+
+// ===== FORM SUBMIT =====
+document.getElementById("applyForm")?.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const nameInput = document.getElementById("nameInput");
+  const emailInput = document.getElementById("emailInput");
+  const phoneInput = document.getElementById("phoneInput");
+  const addressInput = document.getElementById("addressInput");
+  const selfieInput = document.getElementById("selfieInput");
+  const optionsEl = document.getElementById("options");
+  const resultBox = document.getElementById("result");
+
+  let selectedOptions = Array.from(optionsEl.selectedOptions).map(opt => opt.value);
+
+  // Validation
+  if (
+    !nameInput.value.trim() ||
+    !emailInput.value.trim() ||
+    !phoneInput.value.trim() ||
+    !addressInput.value.trim() ||
+    selectedOptions.length === 0 ||
+    selfieInput.files.length === 0
+  ) {
+    resultBox.style.display = "block";
+    resultBox.className = "result error";
+    resultBox.textContent = "⚠️ Please fill in all fields, select options, and upload a selfie.";
+    return;
+  }
+
+  if (selectedOptions.length > 3) {
+    resultBox.style.display = "block";
+    resultBox.className = "result error";
+    resultBox.textContent = "❌ You can only select up to 3 options.";
+    return;
+  }
+
+  // ✅ Dynamic grant amount
+  let grantAmount = "$60,000";
+  if (selectedOptions.length === 1) grantAmount = "$30,000";
+  if (selectedOptions.length === 2) grantAmount = "$45,000";
+
+  // Show popup
+  alert("Application Submitted!\nBatch Number: PW-0281/544\nClaim Number : TN-172-60");
+
+  // Show result in box
+  resultBox.style.display = "block";
+  resultBox.className = "result success";
+  resultBox.innerHTML = `🎉 Application Submitted!<br>
+    You've been offered a grant of <b>${grantAmount}</b> for: <b>${selectedOptions.join(", ")}</b><br>
+    Batch Number: <b>PW-0281/544</br>Claim Number : TN-172-60<br>
+      Claim your grant Now.`;
+
+  // Clear form inputs
+  nameInput.value = "";
+  emailInput.value = "";
+  phoneInput.value = "";
+  addressInput.value = "";
+  selfieInput.value = "";
+
+  // Reset all options
+  Array.from(optionsEl.options).forEach(opt => opt.selected = false);
+});
+
+
+  </script>
+</body>
+</html>

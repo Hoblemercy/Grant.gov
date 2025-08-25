@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Side Nav Toggle</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@200,300,400,500,700,800,900,1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/brands.min.css" integrity="sha512-mXqwRsOznG7CS37KA7CLR1Fc72gfOgp7r8xaVdBKoBKhitcKI/mK+IamtZUf+FAkufXOvVTESu9lPsoQc+kFxg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+  *{
+    margin:0;
+    padding:0;
+  }
+  body{
+    background-color: #F8FEFF;
+    font-family: 'cabinet grotesk';
+    }
+        .question {
+      padding-left: 20px;
+      background: #F8FEFF;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .answer {
+      padding-left: 20px;
+      padding-top: 40px;
+      display: none; /* hidden by default */
+      background: #F8FEFF;
+      padding-left: 20px;
+      position: relative;
+      z-index: 999;
+    }
+    header{
+    background-color:#F8FEFF;
+    padding-top: 120px;
+  }
+  P{
+    padding-left:20px;
+  }
+    .close-btn {
+      font-size: 30px;
+      position: absolute;
+      top: 5px;
+      right: 10px;
+      background: #D3FBFD;
+      color: #1E1097;
+      border: none;
+      padding: 3px 8px;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+    .bank{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bank i{
+      padding-right:15px;
+      color: #1E1097;
+    }
+    span{
+      font-weight: 900;
+      
+    }
+    nav {
+      margin-left: 15px;
+      top:0;
+      z-index: 999;
+      position: fixed;
+      background-color: #112A66;
+      display:flex;
+      justify-content: space-between;
+    }
+    nav i{
+      padding-left: 40px;
+      padding-top: 20px;
+      color:white;
+      font-size: 40px;
+    }
+    nav h1{
+      color: white;
+      padding-top: 20px;
+      padding-left:10px;
+      padding-right: 120px;
+      letter-spacing: 3px;
+    }
+    .open-btn{
+      color: white;
+      text-align: center;
+      padding: 15px;
+      background-color: #1E1097;
+    }
+    .hero-section{
+      position:relative;
+    }
+    .hero-container{
+      top:130px;
+      position: absolute;
+      background-color: white;
+      padding: 30px;
+      border:1px solid #071EB9;
+      width: 290px;
+      margin-left: 30px;
+      border-radius: 12px;
+      box-shadow: 2px 2px 10px;
+    }
+    .hero-container input{
+      font-size: 18px;
+      padding:7px;
+      width:auto;
+      border-radius:10px;
+      margin-left: 10px;
+      margin-top: 20px;
+    }
+    button{
+      font-size: 19px;
+      border-radius: 12px;
+      background-color: #050E6F;
+      padding:10px 80px 10px 80px;
+      margin: 20px 30px 0px 30px;
+    }
+        .result {
+      margin-top: 20px;
+      padding: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      display: none; /* hidden at first */
+      border-radius: 8px;
+    }
+
+    .eligible {
+      top:580px;
+      position:absolute ;
+      background: #071EB9;
+      color: white;
+      border: 2px solid #c3e6cb;
+    }
+        .error {
+          position: absolute;
+          top:560px;
+      background: #071EB9;
+      color: white;
+      border: 2px solid#c3e6cb;
+    }
+    .important{
+      background-color:#FFF9BC;
+      border-top:2px solid #DBC810;
+      margin:20px;
+      padding: 20px;
+    }
+    
+        .nav-links {
+          display: flex;
+          flex-direction: column;
+          padding-bottom: 30px;
+          align-items: center;
+          text-decoration: none;
+          list-style:none;
+      width: 280px;
+      height: 100vh;
+      background: white;
+      color: #0B0DB9;
+      padding-top: 90px;
+      position:absolute;
+      margin-left: 180px;
+      top: 30;
+      right: -310px; /* Hidden by default */
+      transition: right 0.3s ease;
+      z-index: 1000;
+    }
+      .nav-links.open {
+      right: 0; /* Slide in */
+      }
+
+.nav-links a{
+  display: block;
+  padding-right: 20px; /* ✅ keep it small so text is visible */
+  list-style: none;
+  text-decoration: none;
+  color: #0C1AAE;
+  cursor: pointer;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  outline: none;
+  font-size: 16px;
+  padding-bottom: 40px;
+  padding-right: 120px;
+  font-weight:900;
+}
+
+
+    .nav-links a:hover{
+  color: black;
+  font-size: 22px;
+    }
+        /* Toggle button */
+    .open-btn {
+      background: #007;
+      color: white;
+      position: absolute;
+      right:3px;
+      font-weight:bold;
+      padding-top: 10px;
+      font-size: 22px;
+      top:55px;
+    }
+    
+    /* Close button inside sidebar */
+    .close-btn {
+      background: #230D82;
+      color: white;
+      border: none;
+      font-size: 22px;
+      padding: 5px
+      border-radius: 3px;
+      z-index:999;
+    }
+    .sidebar-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background:#240A7E;
+  color: white;
+  border: none;
+  font-size: 20px;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+.about h1{
+  font-weight: bolder;
+  padding:20px 40px 10px 20px ;
+  color: #050E6F;
+  font-size: 40px;
+  text-decoration: underline;
+  text-shadow: 5px 2px 5px black;
+}
+.about h2{
+  font-weight: bolder;
+padding:20px 40px 10px 50px;
+color: #050E6F;
+font-size: 40px;
+font-weight:400 ;
+
+}
+.about h3{
+  padding:0px 30px 10px 30px;
+font-weight: 500;
+}
+.about-container{
+  background-color:white;
+  border-radius: 20px;
+  margin:10px 30px 10px 30px;
+  box-shadow: 2px 2px 10px 2px seashell;
+}
+.about-container h3{
+  padding:0px 30px 10px 30px;
+font-weight: 300;
+font-size: 30px;
+}
+.about-container img{
+  margin:10px 30px 10px 30px;
+}
+.about h4{
+  padding:0px 30px 10px 30px;
+font-weight: 400;
+font-size: 25px;
+}
+.apply h1{
+  font-weight: bolder;
+padding:20px 40px 10px 20px;
+color: #050E6F;
+font-size: 40px;
+text-decoration: underline;
+}
+.apply p{
+  padding:0px 30px 10px 30px;
+font-weight: 300;
+font-size: 30px;
+} 
+.apply h3{
+   padding:0px 30px 10px 30px;
+font-weight: 500;
+font-size: 20px;
+} 
+.apply h3 a{
+  color: #050E6F;
+  font-weight: 600;
+}
+.apply li{
+  padding:0px 30px 10px 30px;
+font-weight: 400;
+font-size: 22px;
+}
+.apply h2{
+  padding:0px 30px 10px 40px;
+font-weight: 700;
+font-size: 29px;
+color: #050E6F;
+}
+.apply h4{
+  padding:0px 30px 10px 50px;
+font-weight: 700;
+font-size: 19px;
+color: #050E6F;
+
+}
+.mission h1{
+  font-weight: bolder;
+padding:20px 40px 10px 20px;
+color: #050E6F;
+font-size: 42px;
+font-style: italic;
+text-decoration: underline;
+}
+.mission-section {
+  background:linear-gradient(#F6FCFF,#FFFFFF,#ADC5FF,#234FBB,#072162) ;
+}
+.mission-section img{
+  box-shadow: 5px 2px 2px black;
+}
+.mission-section h3{
+  padding:0px 30px 10px 90px;
+font-weight: 700;
+font-size: 20px;
+color: white;
+text-shadow:2px 2px 2px #050E6F;
+text-align: center;
+
+}
+.footer-container{
+  background: linear-gradient(#626795,#3C3E55,#000000) ;
+}
+.footer-container h3{
+  color: white;
+  font-style: italic;
+  padding-left: 20px;
+  padding-right: 70px;
+}
+.footer-branding{
+  color:white;
+  padding-left: 20px;
+  padding-right: 20px;
+  padding-top: 20px;
+}
+.community h1{
+   color: #1E1AA4;
+   padding-left: 20px;
+}
+.community{
+  display: flex;
+  flex-direction: column;
+
+}
+.community a{
+  color: white;
+  padding-left: 20px;
+  padding-bottom: 20px;
+  text-decoration: none;
+  font-style: italic;
+}
+.quick-links{
+  display: flex;
+  flex-direction: column;
+}
+.footer-links{
+  padding-bottom:50px;
+  
+
+}
+.footer-links h1{
+  color: white;
+padding-left: 20px;
+font-size: 30px;
+font-style:italic;
+}
+.footer-links li{
+  color:white;
+  text-decoration: none;
+  padding-left:20px;
+  padding-bottom: 30px;
+  padding-top: 30px;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+  padding-left: 20px;
+  padding-bottom: 30px;
+  padding-top: 30px;
+}
+  </style>
+  </head>
+  <body>
+    <header>
+    <p>🇺🇸An official website of an United State Government</p>
+<div class="faq">
+  <div class="question">Here's how you know <i class="fa-regular fa-square-caret-down"></i> </div>
+  <div class="answer">
+    <button class="close-btn">X</button>
+    <div class="bank">
+    <i class="fa-solid fa-building-columns"></i>
+      <div class="gov">
+      <h3>Official websites use .gov</h3>
+      <p>A <span>.gov </span>website belongs to an official government organization in the United States.</p>
+      </div>
+    </div>
+    <div class="bank">
+      <i class="fa-solid fa-lock"></i>
+      <div class="gov">
+        <h3>Secure .gov websites use HTTPS</h3>
+        <p>A <span>lock ( <i class="fa-solid fa-lock"></i>) or https:// </span>means you've safely connected to the .gov website. Share sensitive information only on official, secure websites.</p>
+      </div>
+    </div>
+  </div>
+</div>
+    </header>
+    <nav>
+      <i class="fa-solid fa-money-check-dollar"></i><h1>GRANTS.GOV</h1>
+<ul class="nav-links" id="sideNav">
+  <button class="sidebar-close-btn" id="closeBtn">X</button>
+  <li><a href="index.html">Home</a></li>
+  <li><a href="#search">Search Grant</a></li>
+  <li><a href="#apply">How to Apply</a></li>
+  <li><a href="#about">About</a></li>
+  <li><a href="#mission">Our mission</a></li>
+  <li><a href="claim.html">Claim Grant</a></li>
+  <li><a href="track.html">Track Grant</a></li>
+  
+</ul>
+
+      <div class="open-btn" id="toggleBtn">MENU</div>
+    </nav>
+    <div class="hero-section">
+      <img src="/palmpay/IMG_9860.jpeg" alt="Girl in a jacket" width="409" height="500">
+      
+      <div class="hero-container" id="search" >
+        <h1>Discover Your Grant</h1>
+        <p>Explore federal grant opportunities with our enhanced,user-friendly search to know if youre eligible.</p>
+        <input type="text" id="myInput" placeholder="your email or phone number" required><br>
+        <button type="submit" id="checkBtn" >Search</button>
+      </div>
+    </div>
+  <div id="result" class="result eligible">
+  🎉 Congratulations! You’re eligible for this offer.
+</div>
+    <div class="important">
+      <h2><i class="fa-solid fa-circle-exclamation"></i>Informative status</h2>
+      <p><span>Notice:</span>The Federal Home Care and Family Support Program provides free cash grants available to eligible taxpayers in the United States, Canada, and Australia. These funds may be used for a wide range of personal or family needs, and citizens are encouraged to take full advantage of this opportunity.</p>
+    </div>
+    <section id="about" class="about">
+      <h1>Our Government</h1>
+      <h3>The Federal Government is composed of three distinct branches: legislative, executive, and judicial, whose powers are vested by the U.S. Constitution in the Congress, the President, and the Federal courts, respectively. Powers not granted to the Federal Government are reserved for States and the people, which are divided between State and local governments.</h3>
+      <h2>THE THREE BRANCHES</h2>
+      <div class="about-container">
+        <h3>legislative Branch</h3>
+        <img src="/palmpay/IMG_9865.jpeg" alt="Girl in a jacket" width="300" height="280">
+      </div>
+      <br>
+          <div class="about-container">
+      <h3>Judiciary Branch</h3>
+      <img src="/palmpay/IMG_9866.jpeg" alt="Girl in a jacket" width="300" height="280">
+    </div>
+    <br>
+        <div class="about-container">
+      <h3>Executive Branch</h3>
+      <img src="/palmpay/IMG_9867.jpeg" alt="Girl in a jacket" width="300" height="280">
+    </div>
+    <h1>About the Grants.gov Program Management Office</h1>
+    
+    <h4>The Grants.gov program management office was established, in 2002, as a part of the President's Management Agenda. Managed by the Department of Health and Human Services, Grants.gov is an E-Government initiative operating under the governance of the Office of Management and Budget.<br><br>
+Under the President's Management Agenda, the office was chartered to deliver a system that provides a centralized location for grant seekers to find and apply for federal funding opportunities. Today, the Grants.gov system houses information on over 1,000 grant programs and vets grant applications for</h5>
+    <h4>The Federal Government has launched a special program designed to provide citizens with significant financial assistance in the form of grants and support funds. This initiative was created to help individuals, families, and communities gain access to the resources they need without the burden of repayment. Unlike loans, these grants are free money allocated directly by the government to improve the quality of life, strengthen households, and encourage economic growth.<br><br>
+Through this program, qualified applicants can receive substantial financial aid that can be used for a wide variety of purposes. Whether you need help starting a small business, paying medical expenses, furthering your education, securing housing, or simply providing stability for your family, these grants are designed to give you the boost you need. The government understands that unexpected challenges can leave many people struggling financially, and this initiative ensures that citizens are not left behind.
+This program is open to taxpayers across the country who meet the basic eligibility requirements. The funds awarded are not loans and do not need to be repaid, making this a once-in-a-lifetime opportunity for those who qualify. The process to apply is simple, and once approved, individuals can begin receiving the financial support they deserve.<br><br>
+The ultimate goal of the Federal Government’s grant program is to empower people, reduce financial stress, and create opportunities for growth and stability. By taking advantage of this initiative, you can secure the resources you need to achieve your goals and build a stronger future for yourself and your loved ones.</h4>
+    </section>
+    <section class="apply" id="apply">
+      <h1>How to Apply for a Federal Funding Opportunity on Grants.gov</h1>
+      <h3>- Step 1: Determine Your Eligibility and Identify a Funding Opportunity using Grants.gov <a href="#search">Search</a></h3>
+      <h3>- Step 2: Apply to the Funding Opportunity by Click this <a href="apply.html">Link</a></h3>
+      <h3>Step 3: Fill up and Complete Your Application</h3>
+      <h2>Additional tips for a successful application:</h2>
+      <ul>
+        <li>. Familiarize yourself with the Workspace interface before starting your application.</li>
+        <li>. Utilize the collaboration features to effectively work with your agency.</li>
+        <li>. Double-check your application includes all information requested by the agency before submission.</li>
+      </ul>
+      <h4>By following these steps and choosing the path that best suits your workflow, you can confidently navigate the Grants.gov application process and submit a compelling grant application.</h4>
+    </section>
+    <section class="mission" id="mission">
+      <h1>Our Mision</h1>
+      <div class="mission-section">
+        <img src="/palmpay/IMG_9868.jpeg" alt="Girl in a jacket" width="200" height="350">
+        <h3>Our mission is to empower individuals and families by connecting them to life-changing federal grants and support funds. We believe that financial challenges should never stand in the way of opportunity, growth, or stability. That is why we are committed to helping citizens access the free financial assistance provided by the government—funds that do not need to be repaid. <br><br>Through this program, we strive to reduce financial stress, strengthen communities, and open doors for education, healthcare, housing, business development, and more. Our goal is to ensure that every eligible person has the chance to take advantage of these resources, build a stronger future, and create lasting stability for themselves and their loved ones.</h3>
+      </div>
+    
+    <footer>
+  <div class="footer-container">
+    <h3>Contact us at:<br>
+    grantgovportal.outlook.com<br>
+Disclaimer: This is a prototype website.<br> Apply for your grants and claim through official portal here.</h3>
+    <div class="footer-branding">
+      <p>🇺🇸 An official website of the United States Government</p>
+    </div>
+    <div class="community">
+      <h1>Communities</h1>
+      <a href="https://www.whitehouse.gov/">whiteHouse.gov</a>
+      <a href="https://www.usa.gov/">USA.gov</a>
+      <a href="http://www.usaspending.gov/">USAspending.gov</a>
+      <a href="http://www.sba.gov/">SBA.gov</a>
+      <a href="https://www.sam.gov/">SAM.gov</a>
+    </div>
+    <div class="footer-links">
+      <h1>Quick Links</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="apply.html">Apply for Grant</a></li>
+        <li><a href="claim.html">Track Package</a></li>
+        <li><a href="trak.html">Generate Claim Number</a></li>
+      </ul>
+    </div>
+    </section>
+    <script>
+    
+const toggleBtn = document.getElementById('toggleBtn');
+const sideNav = document.getElementById('sideNav');
+const closeBtn = document.getElementById('closeBtn');
+
+toggleBtn.addEventListener('click', () => {
+  sideNav.classList.add('open');
+});
+
+closeBtn.addEventListener('click', () => {
+  sideNav.classList.remove('open');
+});
+    
+    document.getElementById("checkBtn").addEventListener("click", function() {
+  const country = document.getElementById("myInput").value.trim();
+  const resultBox = document.getElementById("result");
+  
+  if (country === "") {
+    // Input is empty → show error
+    resultBox.style.display = "block";
+    resultBox.className = "result error";
+    resultBox.textContent = "⚠️ Please enter your Email or phone number to check eligibility.";
+  } else {
+    // Input has something → show eligible
+    resultBox.style.display = "block";
+    resultBox.className = "result eligible";
+    resultBox.textContent = "🎉 Congratulations! You’re eligible for this offer.";
+    // ✅ Redirect to apply.html after 2 seconds
+setTimeout(() => {
+  window.location.href = "apply.html";
+}, 2000);
+  }
+});
+          // Get all question divs
+    const questions = document.querySelectorAll(".question");
+    
+    questions.forEach(q => {
+      q.addEventListener("click", () => {
+        const answer = q.nextElementSibling;
+        
+        // Show the answer & hide the question background (merge look)
+        answer.style.display = "block";
+        q.style.display = "none";
+      });
+    });
+    
+    // Handle close buttons
+    const closeButtons = document.querySelectorAll(".close-btn");
+    
+    closeButtons.forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const answer = e.target.parentElement;
+        const question = answer.previousElementSibling;
+        
+        // Hide answer & show question back
+        answer.style.display = "none";
+        question.style.display = "block";
+      });
+    });
+    </script>
+  </body>
+  </html>
